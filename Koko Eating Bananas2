@@ -1,0 +1,35 @@
+class Solution {
+    public int max(int[] arr){
+        int n=arr.length;
+        int mx=Integer.MIN_VALUE;
+        for(int i=0; i<n; i++){
+            if(arr[i]>mx) mx=arr[i];
+        }
+        return mx;
+    }
+    public int calculatHours(int[] arr, int hourly){
+        int totalHours=0;
+        int n=arr.length;
+        for(int i=0; i<n; i++){
+            totalHours+=(arr[i]+hourly-1)/hourly;
+        }
+        return totalHours;
+    }
+    public int kokoEat(int[] arr, int h) {
+         int n=arr.length;
+      int ans=Integer.MAX_VALUE;
+      int low=1, high=max(arr);
+      while(low<=high){
+        int mid=low+(high-low)/2;
+        int totalHours=calculatHours(arr,mid);
+        if(totalHours<=h){
+            ans=mid;
+            high=mid-1;
+        }
+        else{
+            low=mid+1;
+        }
+      }
+      return ans;
+}
+}
